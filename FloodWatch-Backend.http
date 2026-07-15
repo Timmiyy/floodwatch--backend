@@ -1,0 +1,6 @@
+@FloodWatch_Backend_HostAddress = http://localhost:5202
+
+GET {{FloodWatch_Backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
