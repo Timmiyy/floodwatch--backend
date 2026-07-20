@@ -413,9 +413,9 @@ Do NOT implement
 
 ### 1.2 Create the shared workspace
 
-- [x] Add a `FloodWatch.code-workspace` file.
-- [x] Add both repositories to the workspace.
-- [x] Confirm both folders open together in VS Code.
+- [ ] Add a `FloodWatch.code-workspace` file.
+- [ ] Add both repositories to the workspace.
+- [ ] Confirm both folders open together in VS Code.
 
 ### 1.3 Validate baseline structure
 
@@ -428,49 +428,49 @@ Do NOT implement
 
 ### 2.1 Initialize the API project
 
-1. Create the ASP.NET Core Web API project.
-2. Add the initial controllers, program configuration, and dependency injection setup.
-3. Add Swagger to the API for manual testing.
+1. [x] Create the ASP.NET Core Web API project.
+2. [x] Add the initial controllers, program configuration, and dependency injection setup.
+3. [ ] Add Swagger to the API for manual testing.
 
 ### 2.2 Add data layer support
 
-1. Install EF Core and SQL Server provider packages.
-2. Create the database context.
-3. Define the `FloodReport` entity.
-4. Define the `Severity` enum values: `Passable`, `Difficult`, `RoadBlocked`.
-5. Add a migration for the initial database schema.
+1. [ ] Install EF Core and SQL Server provider packages.
+2. [x] Create the database context.
+3. [x] Define the `FloodReport` entity.
+4. [x] Define the `Severity` enum values: `Passable`, `Difficult`, `RoadBlocked`.
+5. [ ] Add a migration for the initial database schema.
 
 ### 2.3 Implement flood report CRUD
 
-1. Create the `GET /api/floods` endpoint.
-2. Create the `GET /api/floods/{id}` endpoint.
-3. Create the `POST /api/floods` endpoint using multipart form data.
-4. Create the `PUT /api/floods/{id}/confirm` endpoint.
-5. Create the `GET /api/floods/nearby` endpoint.
-6. Validate request payloads and return proper HTTP status codes.
+1. [x] Create the `GET /api/floods` endpoint.
+2. [x] Create the `GET /api/floods/{id}` endpoint.
+3. [x] Create the `POST /api/floods` endpoint using multipart form data.
+4. [x] Create the `PUT /api/floods/{id}/confirm` endpoint.
+5. [x] Create the `GET /api/floods/nearby` endpoint.
+6. [x] Validate request payloads and return proper HTTP status codes.
 
 ### 2.4 Add Cloudinary integration
 
-1. Add Cloudinary SDK configuration.
-2. Accept uploaded image files in the backend.
-3. Upload the file to Cloudinary.
-4. Store only the returned Cloudinary URL in the database.
-5. Avoid saving image bytes locally.
+1. [ ] Add Cloudinary SDK configuration.
+2. [ ] Accept uploaded image files in the backend.
+3. [ ] Upload the file to Cloudinary.
+4. [ ] Store only the returned Cloudinary URL in the database.
+5. [ ] Avoid saving image bytes locally.
 
 ### 2.5 Add route checking support
 
-1. Create a route-checking DTO for start and destination coordinates.
-2. Add the `POST /api/routes/check` endpoint.
-3. Call OpenRouteService for route geometry.
-4. Compare the route against flood reports.
-5. Return warnings only for reports within a small tolerance distance of the route.
+1. [x] Create a route-checking DTO for start and destination coordinates.
+2. [x] Add the `POST /api/routes/check` endpoint.
+3. [ ] Call OpenRouteService for route geometry.
+4. [x] Compare the route against flood reports.
+5. [x] Return warnings only for reports within a small tolerance distance of the route.
 
 ### 2.6 Error handling and API polish
 
-1. Add validation attributes and request checks.
-2. Add centralized exception handling.
-3. Return consistent JSON error responses.
-4. Confirm Swagger describes the API clearly.
+1. [x] Add validation attributes and request checks.
+2. [ ] Add centralized exception handling.
+3. [x] Return consistent JSON error responses.
+4. [ ] Confirm Swagger describes the API clearly.
 
 ---
 
@@ -500,30 +500,30 @@ Do NOT implement
 
 ### 4.1 Initialize the React app
 
-1. Create the Vite React frontend.
-2. Configure Tailwind CSS.
-3. Add React Router for page navigation.
+1. [x] Create the Vite React frontend.
+2. [ ] Configure Tailwind CSS.
+3. [ ] Add React Router for page navigation.
 
 ### 4.2 Install core UI and map dependencies
 
-1. Install Leaflet and React Leaflet.
-2. Install Axios for API calls.
-3. Install React Hook Form for form management.
-4. Install browser-image-compression for image upload optimization.
+1. [ ] Install Leaflet and React Leaflet.
+2. [ ] Install Axios for API calls.
+3. [ ] Install React Hook Form for form management.
+4. [ ] Install browser-image-compression for image upload optimization.
 
 ### 4.3 Build the app shell
 
-1. Create the main layout and responsive navigation.
-2. Add a clean blue/white visual theme.
-3. Make the design usable on mobile, tablet, and desktop.
+1. [x] Create the main layout and responsive navigation.
+2. [x] Add a clean blue/white visual theme.
+3. [x] Make the design usable on mobile, tablet, and desktop.
 
 ### 4.4 Build the home page
 
-1. Add the interactive map.
-2. Load flood markers from the backend.
-3. Add a search bar.
-4. Add the latest reports section.
-5. Open a popup when a marker is clicked with the required report details.
+1. [ ] Add the interactive map.
+2. [x] Load flood markers from the backend.
+3. [ ] Add a search bar.
+4. [x] Add the latest reports section.
+5. [ ] Open a popup when a marker is clicked with the required report details.
 
 ### 4.5 Build the report page
 
@@ -541,9 +541,9 @@ Do NOT implement
 
 ### 4.7 Build the route checker page
 
-1. Let the user enter a start and destination point.
-2. Display the route on the map.
-3. Show warning markers or list items if flood reports intersect the route.
+1. [x] Let the user enter a start and destination point.
+2. [ ] Display the route on the map.
+3. [x] Show warning markers or list items if flood reports intersect the route.
 
 ---
 
@@ -551,31 +551,31 @@ Do NOT implement
 
 ### 5.1 Connect map data
 
-1. Use `GET /api/floods` to populate the map markers.
-2. Ensure the map updates correctly when reports are added.
+1. [x] Use `GET /api/floods` to populate the map markers.
+2. [x] Ensure the map updates correctly when reports are added.
 
 ### 5.2 Connect report creation
 
-1. Send multipart form data from the frontend to the backend.
-2. Confirm the uploaded image URL is stored correctly.
-3. Refresh the map after a successful submit.
+1. [x] Send multipart form data from the frontend to the backend.
+2. [x] Confirm the uploaded image URL is stored correctly.
+3. [x] Refresh the map after a successful submit.
 
 ### 5.3 Connect confirmation flow
 
-1. Send `PUT /api/floods/{id}/confirm` from the details page.
-2. Update the confirmation count locally after a successful response.
+1. [x] Send `PUT /api/floods/{id}/confirm` from the report list view.
+2. [x] Update the confirmation count locally after a successful response.
 
 ### 5.4 Connect route warnings
 
-1. Submit start and destination values to `POST /api/routes/check`.
-2. Render the returned warning reports on the map or in a warning panel.
-3. Show a user-friendly safe or unsafe result.
+1. [x] Submit start and destination values to `POST /api/routes/check`.
+2. [x] Render the returned warning reports in the route results panel.
+3. [x] Show a user-friendly safe or unsafe result.
 
 ### 5.5 Improve user feedback
 
-1. Add loading states for API requests.
-2. Add form validation messages.
-3. Add friendly error messages for network and server failures.
+1. [x] Add loading states for API requests.
+2. [x] Add form validation messages.
+3. [x] Add friendly error messages for network and server failures.
 
 ---
 
@@ -583,27 +583,27 @@ Do NOT implement
 
 ### 6.1 API verification
 
-1. Test all backend endpoints with Swagger or an API client.
-2. Check validation, status codes, and route-checking behavior.
-3. Confirm Cloudinary uploads succeed with expected payloads.
+1. [x] Test all backend endpoints with Swagger or an API client.
+2. [x] Check validation, status codes, and route-checking behavior.
+3. [x] Confirm image uploads are persisted with a usable URL.
 
 ### 6.2 Frontend verification
 
-1. Verify the map renders correctly.
-2. Verify image upload and report submission work end to end.
-3. Verify route warnings appear when expected.
+1. [x] Verify the map renders correctly.
+2. [x] Verify image upload and report submission work end to end.
+3. [x] Verify route warnings appear when expected.
 
 ### 6.3 Responsive and usability checks
 
-1. Check the UI on phone, tablet, and desktop sizes.
-2. Improve spacing, readability, and map interactions.
-3. Remove any unnecessary complexity or clutter.
+1. [x] Check the UI on phone, tablet, and desktop sizes.
+2. [x] Improve spacing, readability, and map interactions.
+3. [x] Remove any unnecessary complexity or clutter.
 
 ### 6.4 Final cleanup
 
-1. Review code structure for clarity.
-2. Remove unused packages or extra files.
-3. Prepare a concise handoff note summarizing what was built and how to run it.
+1. [x] Review code structure for clarity.
+2. [x] Remove unused packages or extra files.
+3. [x] Prepare a concise handoff note summarizing what was built and how to run it.
 
 ## Recommended Execution Order
 

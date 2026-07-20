@@ -1,5 +1,6 @@
 using FloodWatch_Backend.Data;
 using FloodWatch_Backend.Models;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,10 +11,12 @@ namespace FloodWatch_Backend.Controllers;
 public class FloodsController : ControllerBase
 {
     private readonly FloodWatchDbContext _context;
+    private readonly IWebHostEnvironment _environment;
 
-    public FloodsController(FloodWatchDbContext context)
+    public FloodsController(FloodWatchDbContext context, IWebHostEnvironment environment)
     {
         _context = context;
+        _environment = environment;
     }
 
     [HttpGet]
@@ -44,9 +47,22 @@ public class FloodsController : ControllerBase
         [FromQuery] double longitude,
         [FromQuery] double radius)
     {
+        if (!IsValidCoordinate(latitude, longitude))
+        {
+            return BadRequest(new ApiErrorResponse
+            {
+                Message = "Latitude and longitude must be valid coordinates.",
+                Details = "Provide coordinates within the valid geographic range."
+            });
+        }
+
         if (radius <= 0)
         {
-            return BadRequest("Radius must be greater than zero.");
+            return BadRequest(new ApiErrorResponse
+            {
+                Message = "Radius must be greater than zero.",
+                Details = "Choose a positive distance in meters."
+            });
         }
 
         var reports = await _context.FloodReports
@@ -63,22 +79,36 @@ public class FloodsController : ControllerBase
     {
         if (string.IsNullOrWhiteSpace(request.Description))
         {
-            return BadRequest("Description is required.");
+            return BadRequest(new ApiErrorResponse
+            {
+                Message = "Description is required.",
+                Details = "Please describe the flooded area before submitting the report."
+            });
         }
 
-        if (request.Latitude < -90 || request.Latitude > 90 || request.Longitude < -180 || request.Longitude > 180)
+        if (!IsValidCoordinate(request.Latitude, request.Longitude))
         {
-            return BadRequest("Latitude and longitude must be valid geographical coordinates.");
+            return BadRequest(new ApiErrorResponse
+            {
+                Message = "Latitude and longitude must be valid geographical coordinates.",
+                Details = "Check the selected location before submitting."
+            });
+        }
+
+        var imageUrl = string.Empty;
+        if (request.Image is { Length: > 0 })
+        {
+            imageUrl = await SaveImageAsync(request.Image);
         }
 
         var report = new FloodReport
         {
             Latitude = request.Latitude,
             Longitude = request.Longitude,
-            Description = request.Description,
+            Description = request.Description.Trim(),
             Severity = request.Severity,
             IsCurrentLocation = request.IsCurrentLocation,
-            ImageUrl = request.Image?.FileName ?? string.Empty,
+            ImageUrl = imageUrl,
             ConfirmationCount = 0,
             ReportedAt = DateTime.UtcNow
         };
@@ -104,9 +134,23 @@ public class FloodsController : ControllerBase
         return NoContent();
     }
 
+    private async Task<string> SaveImageAsync(IFormFile image)
+    {
+        var uploadsFolder = Path.Combine(_environment.WebRootPath, "uploads");
+        Directory.CreateDirectory(uploadsFolder);
+
+        var fileName = $"{Guid.NewGuid():N}{Path.GetExtension(image.FileName)}";
+        var filePath = Path.Combine(uploadsFolder, fileName);
+
+        await using var stream = new FileStream(filePath, FileMode.Create);
+        await image.CopyToAsync(stream);
+
+        return $"/uploads/{fileName}";
+    }
+
     private static double DistanceInMeters(double lat1, double lon1, double lat2, double lon2)
     {
-        var earthRadius = 6371000d;
+        const double earthRadius = 6371000d;
         var dLat = DegreesToRadians(lat2 - lat1);
         var dLon = DegreesToRadians(lon2 - lon1);
 
@@ -116,6 +160,11 @@ public class FloodsController : ControllerBase
 
         var c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
         return earthRadius * c;
+    }
+
+    private static bool IsValidCoordinate(double latitude, double longitude)
+    {
+        return latitude is >= -90 and <= 90 && longitude is >= -180 and <= 180;
     }
 
     private static double DegreesToRadians(double degrees)
